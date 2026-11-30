@@ -1,0 +1,6 @@
+@StudyLink.Api_HostAddress = http://localhost:5253
+
+GET {{StudyLink.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
