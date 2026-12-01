@@ -12,6 +12,7 @@
   --bg: #fbf8fb;
   --white: #ffffff;
   --pink-50: #fcf5f8;
+  --pink-75: #FFE0FF;
   --pink-100: #f8e6ec;
   --pink-200: #f1d3de;
   --mauve: #8b5068;
@@ -83,7 +84,7 @@ p { margin: 0; }
 .btn-outline:hover { border-color: #cfc5d1; background: var(--pink-50); }
 .btn-mauve { background: var(--mauve); color: #fff; }
 .btn-mauve:hover { background: #77425a; }
-.btn-soft { background: var(--pink-50); color: var(--mauve); justify-content: space-between; font-size: 14px; }
+.btn-soft { background: var(--pink-75); color: var(--mauve); justify-content: space-between; font-size: 14px; }
 .btn-soft:hover { background: var(--pink-100); }
 .btn-danger { background: #fff; color: var(--red); border-color: #efcccc; }
 .btn-danger:hover { background: var(--red-100); }
