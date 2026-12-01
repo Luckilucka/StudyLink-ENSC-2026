@@ -13,9 +13,10 @@ builder.Services.AddDbContext<StudyLinkContext>(options =>
 builder.Services.AddScoped<ICreneauRepository, CreneauRepository>();
 builder.Services.AddScoped<IReservationRepository, ReservationRepository>();
 builder.Services.AddScoped<IUtilisateurRepository, UtilisateurRepository>();
+builder.Services.AddScoped<IMessageRepository, MessageRepository>();
 builder.Services.AddScoped<ReservationService>();
 
-// Configuration CORS pour le front-end local
+// Configuration CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("FrontStudyLink", policy =>
@@ -26,7 +27,16 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+// Exécution automatique des migrations EF Core au démarrage
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<StudyLinkContext>();
+    db.Database.Migrate();
+}
+
 app.UseCors("FrontStudyLink");
+app.UseDefaultFiles();
+app.UseStaticFiles();
 app.MapControllers();
 
 app.Run();

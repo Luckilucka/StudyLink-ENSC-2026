@@ -54,18 +54,18 @@ public class ReservationServiceTests
         Assert.IsTrue(_creneau.EstReserve);
         Assert.AreEqual("Confirmee", reservation.Statut);
         Assert.AreEqual(_tutore.Id, reservation.TutoreId);
-        Assert.AreEqual(1, _reservationRepo.Reservations.Count);
+        Assert.HasCount(1, _reservationRepo.Reservations);
         Assert.IsTrue(_reservationRepo.SaveChangesAppele);
     }
 
     [TestMethod]
     public void ReserverCreneau_DejaReserve_LeveDomainValidationException()
     {
-        // Arrange : on réserve une première fois
+        // Arrange
         _service.ReserverCreneau(_creneau.Id, _tutore.Id);
 
-        // Act & Assert : une seconde réservation doit échouer
-        Assert.ThrowsException<DomainValidationException>(() =>
+        // Act & Assert
+        Assert.ThrowsExactly<DomainValidationException>(() =>
             _service.ReserverCreneau(_creneau.Id, _tutore.Id));
     }
 
@@ -76,7 +76,7 @@ public class ReservationServiceTests
         var reservation = _service.ReserverCreneau(_creneau.Id, _tutore.Id);
 
         // Act & Assert
-        Assert.ThrowsException<DomainValidationException>(() =>
+        Assert.ThrowsExactly<DomainValidationException>(() =>
             _service.AnnulerReservation(reservation.Id, "   "));
     }
 
