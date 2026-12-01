@@ -1,29 +1,32 @@
 using Microsoft.EntityFrameworkCore;
 using StudyLink.Api.Data;
+using StudyLink.Api.Repositories;
+using StudyLink.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
-
 builder.Services.AddDbContext<StudyLinkContext>(options =>
     options.UseSqlite("Data Source=studylink.db"));
 
+// Injection de dépendances (Scoped : 1 instance par requête HTTP)
+builder.Services.AddScoped<ICreneauRepository, CreneauRepository>();
+builder.Services.AddScoped<IReservationRepository, ReservationRepository>();
+builder.Services.AddScoped<IUtilisateurRepository, UtilisateurRepository>();
+builder.Services.AddScoped<ReservationService>();
+
+// Configuration CORS pour le front-end local
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("FrontStudyLink", policy =>
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader());
+});
+
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
+app.UseCors("FrontStudyLink");
 app.MapControllers();
 
 app.Run();
