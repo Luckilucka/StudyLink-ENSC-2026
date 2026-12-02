@@ -1,23 +1,29 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>StudyLink · L’entraide étudiante, simplement</title>
   <link rel="icon" href="assets/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1e3a8a">
+  <script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js")); }</script>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/api.js"></script>
   <script src="js/api-bridge.js"></script>
   <script src="js/store.js"></script>
   <script src="js/ui.js"></script>
 </head>
+
 <body>
   <header id="site-header"></header>
 
   <section class="hero">
     <div class="inner">
       <h1>L’entraide étudiante, simplement.</h1>
-      <p class="lead">Besoin d'un coup de main dans une matière ? Envie de partager tes connaissances ? Trouve de l'aide auprès des autres étudiants de l'ENSC ou proposes-en !</p>
+      <p class="lead">Besoin d'un coup de main dans une matière ? Envie de partager tes connaissances ? Trouve de l'aide
+        auprès des autres étudiants de l'ENSC ou proposes-en !</p>
       <div class="actions">
         <a class="btn btn-primary" id="cta-find" href="creneaux.html">Trouver de l’aide <span id="ic1"></span></a>
         <a class="btn btn-outline" id="cta-offer" href="proposer.html">Proposer de l’aide <span id="ic2"></span></a>
@@ -28,9 +34,18 @@
   <section class="section">
     <h2 class="section-title">Comment ça marche ?</h2>
     <div class="steps">
-      <div class="step"><span class="num">1</span><span id="st1"></span><h3>Inscris-toi</h3><p>Crée ton compte !</p></div>
-      <div class="step"><span class="num">2</span><span id="st2"></span><h3>Trouve</h3><p>Recherche un cours ou<br>propose ton aide !</p></div>
-      <div class="step"><span class="num">3</span><span id="st3"></span><h3>Échange</h3><p>Organise et/ou valide ta séance d’entraide !</p></div>
+      <div class="step"><span class="num">1</span><span id="st1"></span>
+        <h3>Inscris-toi</h3>
+        <p>Crée ton compte !</p>
+      </div>
+      <div class="step"><span class="num">2</span><span id="st2"></span>
+        <h3>Trouve</h3>
+        <p>Recherche un cours ou<br>propose ton aide !</p>
+      </div>
+      <div class="step"><span class="num">3</span><span id="st3"></span>
+        <h3>Échange</h3>
+        <p>Organise et/ou valide ta séance d’entraide !</p>
+      </div>
     </div>
     <div class="two-way">
       <span id="st4"></span>
@@ -59,4 +74,5 @@
     }
   </script>
 </body>
+
 </html>

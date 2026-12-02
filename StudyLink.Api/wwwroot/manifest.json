@@ -1,0 +1,17 @@
+{
+  "name": "StudyLink ENSC",
+  "short_name": "StudyLink",
+  "description": "Plateforme de tutorat entre étudiants de l'ENSC",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1e3a8a",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
