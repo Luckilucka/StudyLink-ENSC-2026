@@ -6,8 +6,11 @@ using StudyLink.Api.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? "Data Source=studylink.db";
+
 builder.Services.AddDbContext<StudyLinkContext>(options =>
-    options.UseSqlite("Data Source=studylink.db"));
+    options.UseSqlite(connectionString));
 
 // Injection de dépendances (Scoped : 1 instance par requête HTTP)
 builder.Services.AddScoped<ICreneauRepository, CreneauRepository>();
